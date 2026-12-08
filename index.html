@@ -9724,3 +9724,48 @@ div[style*="position:fixed"][style*="inset:0"] > div { max-width: min(380px, 92v
 #expMoreBtn[aria-expanded="false"] + .exp-more-body { display: none; }
 </style>
 
+
+
+<style id="premium-six-shortcut-icons">
+/* Premium icon treatment for all six main shortcuts; button dimensions and labels stay unchanged. */
+#mainAddBillBtn > svg,
+#mainOrderBtn > svg,
+#mainInvoicesBtn > svg,
+#mainExpBtn .exp-icon-row > svg,
+#mainDocBtn > svg,
+#mainReportBtn > svg {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  box-sizing: border-box !important;
+  padding: 6px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,248,232,.88)) !important;
+  border: 1px solid rgba(212,163,69,.72) !important;
+  filter: drop-shadow(0 2px 3px rgba(69,15,34,.18));
+  flex: 0 0 34px !important;
+  transition: transform .18s ease, filter .18s ease !important;
+}
+#mainAddBillBtn > svg { color:#315b83 !important; }
+#mainOrderBtn > svg { color:#9a5a16 !important; }
+#mainInvoicesBtn > svg { color:#237454 !important; }
+#mainExpBtn .exp-icon-row > svg { color:#8a5a16 !important; }
+#mainDocBtn > svg { color:#6d3d80 !important; }
+#mainReportBtn > svg { color:#256b91 !important; }
+#mainAddBillBtn:hover > svg,
+#mainOrderBtn:hover > svg,
+#mainInvoicesBtn:hover > svg,
+#mainExpBtn:hover .exp-icon-row > svg,
+#mainDocBtn:hover > svg,
+#mainReportBtn:hover > svg {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 5px rgba(69,15,34,.24));
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainAddBillBtn > svg, #mainOrderBtn > svg, #mainInvoicesBtn > svg,
+  #mainExpBtn .exp-icon-row > svg, #mainDocBtn > svg, #mainReportBtn > svg {
+    transition: none !important;
+  }
+}
+</style>
+
