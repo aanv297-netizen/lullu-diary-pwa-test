@@ -9349,6 +9349,17 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 }
 </script>
+<style id="main-three-icons-only">
+/* Enlarge only the three main shortcut icons; keep all button sizes unchanged. */
+#mainAddBillBtn > svg,
+#mainOrderBtn > svg,
+#mainInvoicesBtn > svg {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  flex: 0 0 32px !important;
+}
+</style>
 </body>
 </html>
 <style id="fixed-gold-main-icon-labels">
