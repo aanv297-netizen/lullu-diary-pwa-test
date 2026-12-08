@@ -7135,7 +7135,58 @@ Eggs 75.00
     const title = (ml ? "ചെലവുകൾ" : "My Expenses") + " " + month;
     const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><table border="1">' +
       '<tr><th colspan="6">LULLU DIARY - ' + esc(title) + '</th></tr><tr>' +
-      head.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr>" + body + "</table></body></html>";
+      head.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr>" + body + "</table>
+<style id="lullu-main-layout-update">
+/* Larger first three shortcut icons; keep shortcut buttons and labels compact. */
+#mainAddBillBtn > svg, #mainOrderBtn > svg, #mainInvoicesBtn > svg {
+  width: 42px !important; height: 42px !important; min-width: 42px !important;
+  flex-basis: 42px !important; padding: 8px !important; border-radius: 12px !important;
+}
+/* Give the expense balance/limit values more breathing room and readability. */
+#mainExpBtn .exp-icon-row { gap: 9px !important; margin-bottom: 5px !important; }
+#mainExpBtn .exp-side { min-width: 42px !important; }
+#mainExpBtn .exp-val { font-size: 13px !important; font-weight: 900 !important; line-height: 1.2 !important; }
+#mainExpBtn .exp-word { font-size: 9px !important; }
+#mainExpBtn .exp-label { margin-top: 2px !important; }
+#alarmMsgBar {
+  display: flex !important; flex: 1 1 100% !important; width: 100% !important;
+  min-width: 0 !important; max-width: 100% !important; height: 36px !important;
+  margin: 7px 0 9px !important; border-radius: 10px !important;
+  background: #fff8e8 !important; border: 1px solid #d4a345 !important;
+  color: #6d1d38 !important;
+}
+#alarmMsgBar.alarm-on { background: #b91c1c !important; color: #fff !important; }
+#alarmMsgText { color: inherit !important; }
+@media (max-width: 600px) {
+  #mainAddBillBtn > svg, #mainOrderBtn > svg, #mainInvoicesBtn > svg {
+    width: 40px !important; height: 40px !important; min-width: 40px !important;
+    flex-basis: 40px !important;
+  }
+  #mainExpBtn .exp-val { font-size: 13px !important; }
+}
+</style>
+<script id="lullu-main-layout-move">
+(function () {
+  function arrange() {
+    var nav = document.querySelector(".quick-nav-group");
+    var lang = document.querySelector(".lang-group");
+    var expense = document.getElementById("mainExpBtn");
+    if (nav && lang && expense && lang.parentElement !== nav) nav.insertBefore(lang, expense);
+
+    var alarm = document.getElementById("alarmMsgBar");
+    var pasteRow = document.getElementById("pasteAttachBtn");
+    var billBody = document.getElementById("billDetailsBody");
+    if (alarm && pasteRow && billBody) {
+      var row = pasteRow.parentElement;
+      if (row && alarm.parentElement !== billBody) billBody.insertBefore(alarm, row);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrange);
+  else arrange();
+})();
+</script>
+
+</body></html>";
     return { blob: new Blob(["\ufeff" + html], { type: "application/vnd.ms-excel;charset=utf-8" }), name: "my-expenses-" + month + ".xls" };
   }
   function expDownloadFile(made) {
