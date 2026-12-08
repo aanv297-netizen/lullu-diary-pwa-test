@@ -9769,3 +9769,55 @@ div[style*="position:fixed"][style*="inset:0"] > div { max-width: min(380px, 92v
 }
 </style>
 
+
+
+<style id="lullu-light-premium-surfaces">
+/* Warm ivory and champagne surfaces; preserve the existing maroon and gold identity. */
+:root {
+  --bg: #f5f1e9;
+  --card: #fffdf8;
+  --primary-light: #f4e9e5;
+  --border: #e7d9c7;
+}
+body {
+  background-color: #f5f1e9 !important;
+  background-image:
+    radial-gradient(at 10% 6%, rgba(212,163,69,.10) 0px, transparent 42%),
+    radial-gradient(at 90% 10%, rgba(109,29,56,.07) 0px, transparent 45%),
+    radial-gradient(#e8dfd3 1px, transparent 1px) !important;
+}
+.card,
+.sep-rem-box,
+.rem-item:not(.done),
+.store-chip,
+.saved-stores-bar {
+  background-color: #fffdf8 !important;
+  border-color: #e7d9c7 !important;
+}
+.card {
+  box-shadow: 0 7px 22px rgba(86,57,37,.055) !important;
+}
+input, textarea, select {
+  background-color: #fffaf1 !important;
+  border-color: #dfd2c1 !important;
+}
+input:focus, textarea:focus, select:focus {
+  background-color: #fffdf8 !important;
+  border-color: #b98b45 !important;
+  box-shadow: 0 0 0 3px rgba(212,163,69,.15) !important;
+}
+.stat:not(.credit-stat):not(.paid-stat) {
+  background: #f8f1e6 !important;
+  border-color: #e8d9c4 !important;
+}
+table thead th {
+  background-color: #f4ebdf !important;
+}
+table tbody tr:nth-child(even) {
+  background-color: #fcf8f1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none !important; }
+}
+</style>
+
