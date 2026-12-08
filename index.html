@@ -7135,10 +7135,7 @@ Eggs 75.00
     const title = (ml ? "ചെലവുകൾ" : "My Expenses") + " " + month;
     const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><table border="1">' +
       '<tr><th colspan="6">LULLU DIARY - ' + esc(title) + '</th></tr><tr>' +
-      head.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr>" + body + "</table>
-
-
-</body></html>";
+      head.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr>" + body + "</table></body></html>";
     return { blob: new Blob(["\ufeff" + html], { type: "application/vnd.ms-excel;charset=utf-8" }), name: "my-expenses-" + month + ".xls" };
   }
   function expDownloadFile(made) {
@@ -9723,119 +9720,6 @@ div[style*="position:fixed"][style*="inset:0"] > div { max-width: min(380px, 92v
 #budPanel { padding: 8px 10px !important; }
 #expMoreBtn { margin-top: 8px; }
 #expMoreBtn[aria-expanded="false"] + .exp-more-body { display: none; }
-</style>
-
-
-
-<style id="premium-six-shortcut-icons">
-/* Premium icon treatment for all six main shortcuts; button dimensions and labels stay unchanged. */
-#mainAddBillBtn > svg,
-#mainOrderBtn > svg,
-#mainInvoicesBtn > svg,
-#mainExpBtn .exp-icon-row > svg,
-#mainDocBtn > svg,
-#mainReportBtn > svg {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  box-sizing: border-box !important;
-  padding: 6px !important;
-  border-radius: 11px !important;
-  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,248,232,.88)) !important;
-  border: 1px solid rgba(212,163,69,.72) !important;
-  filter: drop-shadow(0 2px 3px rgba(69,15,34,.18));
-  flex: 0 0 34px !important;
-  transition: transform .18s ease, filter .18s ease !important;
-}
-#mainAddBillBtn > svg { color:#315b83 !important; }
-#mainOrderBtn > svg { color:#9a5a16 !important; }
-#mainInvoicesBtn > svg { color:#237454 !important; }
-#mainExpBtn .exp-icon-row > svg { color:#8a5a16 !important; }
-#mainDocBtn > svg { color:#6d3d80 !important; }
-#mainReportBtn > svg { color:#256b91 !important; }
-#mainAddBillBtn:hover > svg,
-#mainOrderBtn:hover > svg,
-#mainInvoicesBtn:hover > svg,
-#mainExpBtn:hover .exp-icon-row > svg,
-#mainDocBtn:hover > svg,
-#mainReportBtn:hover > svg {
-  transform: translateY(-2px);
-  filter: drop-shadow(0 4px 5px rgba(69,15,34,.24));
-}
-@media (prefers-reduced-motion: reduce) {
-  #mainAddBillBtn > svg, #mainOrderBtn > svg, #mainInvoicesBtn > svg,
-  #mainExpBtn .exp-icon-row > svg, #mainDocBtn > svg, #mainReportBtn > svg {
-    transition: none !important;
-  }
-}
-</style>
-
-
-
-<style id="lullu-light-premium-surfaces">
-/* Warm ivory and champagne surfaces; preserve the existing maroon and gold identity. */
-:root {
-  --bg: #f5f1e9;
-  --card: #fffdf8;
-  --primary-light: #f4e9e5;
-  --border: #e7d9c7;
-}
-body {
-  background-color: #f5f1e9 !important;
-  background-image:
-    radial-gradient(at 10% 6%, rgba(212,163,69,.10) 0px, transparent 42%),
-    radial-gradient(at 90% 10%, rgba(109,29,56,.07) 0px, transparent 45%),
-    radial-gradient(#e8dfd3 1px, transparent 1px) !important;
-}
-.card,
-.sep-rem-box,
-.rem-item:not(.done),
-.store-chip,
-.saved-stores-bar {
-  background-color: #fffdf8 !important;
-  border-color: #e7d9c7 !important;
-}
-.card {
-  box-shadow: 0 7px 22px rgba(86,57,37,.055) !important;
-}
-input, textarea, select {
-  background-color: #fffaf1 !important;
-  border-color: #dfd2c1 !important;
-}
-input:focus, textarea:focus, select:focus {
-  background-color: #fffdf8 !important;
-  border-color: #b98b45 !important;
-  box-shadow: 0 0 0 3px rgba(212,163,69,.15) !important;
-}
-.stat:not(.credit-stat):not(.paid-stat) {
-  background: #f8f1e6 !important;
-  border-color: #e8d9c4 !important;
-}
-table thead th {
-  background-color: #f4ebdf !important;
-}
-table tbody tr:nth-child(even) {
-  background-color: #fcf8f1 !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none !important; }
-}
-</style>
-
-
-
-<style id="lullu-brand-colors-six-icons">
-/* Match all six shortcut glyphs to the LULLU DIARY maroon-and-gold brand palette. */
-#mainAddBillBtn > svg,
-#mainOrderBtn > svg,
-#mainInvoicesBtn > svg,
-#mainExpBtn .exp-icon-row > svg,
-#mainDocBtn > svg,
-#mainReportBtn > svg {
-  color: #6d1d38 !important;
-  background: linear-gradient(145deg, #fffaf0, #f6e5bd) !important;
-  border-color: #d4a345 !important;
-}
 </style>
 </body>
 </html>
